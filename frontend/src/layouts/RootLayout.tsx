@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react'
-import { Link, Outlet, ScrollRestoration } from 'react-router'
+import { Link, Outlet, ScrollRestoration, useLocation } from 'react-router'
 import { Database, MailWarning } from 'lucide-react'
 import { Logo } from '../components/Logo'
 import { useAuth } from '../features/auth/AuthContext'
@@ -66,6 +66,8 @@ export function Footer() {
 }
 
 export function RootLayout() {
+  // The embedded Kage page fills the home screen and carries its own footer.
+  const isHome = useLocation().pathname === '/'
   return (
     <div className="flex min-h-screen flex-col">
       <EnvironmentBanner />
@@ -73,7 +75,7 @@ export function RootLayout() {
       <main id="main" tabIndex={-1} className="flex-1 outline-none">
         <Outlet />
       </main>
-      <Footer />
+      {!isHome && <Footer />}
       <ScrollRestoration />
     </div>
   )

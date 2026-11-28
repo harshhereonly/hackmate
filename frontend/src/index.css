@@ -1,33 +1,32 @@
 @import "tailwindcss";
-@import "@fontsource-variable/inter";
 
 /*
- * HackMate design tokens.
- * Carried over from the original prototype: deep navy background, violet
- * #6c63ff accent and Inter, toned down to flat surfaces with subtle borders.
+ * HackMate design tokens, matched to the Kage landing page: cool near-black
+ * (#05070a), pale sage-white text (rgb 223 231 224), red accent #e0231c and
+ * the Onest typeface (loaded from the Kage fonts.css in index.html).
  * Text colours are chosen for WCAG AA contrast on the surface colours.
  */
 @theme {
-  --font-sans: "Inter Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-sans: "Onest", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-mono: ui-monospace, "SFMono-Regular", "Cascadia Code", Menlo, monospace;
 
-  --color-bg: #0b0f1f;
-  --color-surface: #11162a;
-  --color-surface-2: #161c33;
-  --color-surface-3: #1d2442;
-  --color-line: #232a45;
-  --color-line-strong: #333c60;
+  --color-bg: #05070a;
+  --color-surface: #0b0f13;
+  --color-surface-2: #11161b;
+  --color-surface-3: #182026;
+  --color-line: #1c242a;
+  --color-line-strong: #2b363d;
 
-  --color-fg: #e8ebf5;
-  --color-muted: #a3abc6;
-  --color-subtle: #7c86a2;
+  --color-fg: #dfe7e0;
+  --color-muted: #a6b0a9;
+  --color-subtle: #7d8981;
 
-  --color-brand-200: #d4d1ff;
-  --color-brand-300: #b9b4ff;
-  --color-brand-400: #8f88ff;
-  --color-brand-500: #6c63ff;
-  --color-brand-600: #5b52ef;
-  --color-brand-700: #4a42d6;
+  --color-brand-200: #ffc9c5;
+  --color-brand-300: #ff8d86;
+  --color-brand-400: #f2483f;
+  --color-brand-500: #e0231c;
+  --color-brand-600: #c41d17;
+  --color-brand-700: #a01712;
 
   --color-success: #34d399;
   --color-warning: #fbbf24;
@@ -65,7 +64,7 @@
   }
 
   ::selection {
-    background: rgb(108 99 255 / 0.35);
+    background: rgb(224 35 28 / 0.35);
   }
 
   :focus-visible {
@@ -80,8 +79,19 @@
     font: inherit;
   }
 
+  /* Kage typography: light body, regular-weight headings with slight negative tracking. */
+  body {
+    font-weight: 300;
+  }
+
   h1, h2, h3, h4 {
-    @apply text-balance tracking-tight;
+    @apply text-balance;
+    font-weight: 400;
+    letter-spacing: -0.012em;
+  }
+
+  label, button, th, strong, b {
+    font-weight: 500;
   }
 }
 

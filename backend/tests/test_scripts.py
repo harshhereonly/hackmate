@@ -13,7 +13,7 @@ from tests.conftest import make_settings
 
 def test_demo_data_is_labelled_and_removable(h):
     counts = seed_demo_data(h.db)
-    assert counts["users"] == 10 and counts["projects"] == 6
+    assert counts["users"] == 10 and counts["projects"] == 10
     assert all(p["title"].startswith("Sample:") for p in h.db.projects.find())
     assert all(o["title"].startswith("Sample:") and o["is_demo"] for o in h.db.opportunities.find())
     assert all(u["email"].endswith(".demo@example.com") for u in h.db.users.find())
@@ -54,7 +54,7 @@ def test_seed_cli_is_idempotent(snapshot_env, capsys):
     seed.main([])
     seed.main([])
     assert "already exists" in capsys.readouterr().out
-    assert _reload(path).projects.count_documents({}) == 6
+    assert _reload(path).projects.count_documents({}) == 10
     seed.main(["--clear"])
     assert _reload(path).projects.count_documents({}) == 0
 
